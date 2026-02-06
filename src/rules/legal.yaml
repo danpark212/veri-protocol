@@ -1,0 +1,67 @@
+version: "0.1.0"
+
+rules:
+  # --- Contract Review ---
+  - id: legal-clause-completeness
+    name: Essential Clause Check
+    description: Detects missing essential clauses in contracts (governing law, termination, liability, dispute resolution, confidentiality, indemnification).
+    check: legal_clause_completeness
+    severity: critical
+    enabled: true
+    domain: [legal]
+    config:
+      required_clauses:
+        - governing law
+        - termination
+        - limitation of liability
+        - dispute resolution
+        - confidentiality
+        - indemnification
+
+  - id: legal-party-consistency
+    name: Party Name Consistency
+    description: Checks that party names are used consistently throughout the document.
+    check: legal_party_consistency
+    severity: critical
+    enabled: true
+    domain: [legal]
+
+  - id: legal-date-consistency
+    name: Date Consistency
+    description: Detects contradictory or logically impossible dates (e.g. end date before start date).
+    check: legal_date_consistency
+    severity: critical
+    enabled: true
+    domain: [legal]
+
+  # --- NDA Triage ---
+  - id: legal-nda-provisions
+    name: NDA Essential Provisions
+    description: Checks NDA-specific provisions — confidentiality period, scope, exceptions, return/destruction clause.
+    check: legal_nda_provisions
+    severity: warning
+    enabled: true
+    domain: [legal]
+    config:
+      required_provisions:
+        - confidentiality period
+        - scope of confidential information
+        - exceptions to confidentiality
+        - return or destruction
+
+  # --- Legal Terminology ---
+  - id: legal-terminology
+    name: Legal Terminology Accuracy
+    description: Checks for jurisdiction specification, governing law clause, and flags ambiguous legal terms.
+    check: legal_terminology
+    severity: warning
+    enabled: true
+    domain: [legal]
+    config:
+      ambiguous_terms:
+        - reasonable efforts
+        - best efforts
+        - promptly
+        - timely manner
+        - material adverse
+        - as soon as practicable

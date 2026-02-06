@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VERI — Trust Protocol for AI Output</title>
+  <meta name="description" content="The open verification protocol that certifies AI-generated content. Third-party trust for legal, finance, healthcare, and enterprise AI.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bg: '#09090b',
+            surface: '#131316',
+            'surface-2': '#1a1a1f',
+            border: '#1f1f24',
+            accent: '#22c55e',
+            'accent-dim': '#166534',
+            warn: '#f59e0b',
+            muted: '#71717a',
+            foreground: '#fafafa',
+          },
+          fontFamily: {
+            mono: ['"JetBrains Mono"', '"SF Mono"', '"Fira Code"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    body { background: #09090b; }
+    .glow { box-shadow: 0 0 80px rgba(34, 197, 94, 0.06); }
+    .glow-warn { box-shadow: 0 0 40px rgba(245, 158, 11, 0.06); }
+    .cert-line { animation: scan 3s ease-in-out infinite; }
+    @keyframes scan { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+    .fade-in { animation: fadeIn 0.6s ease-out forwards; opacity: 0; }
+    @keyframes fadeIn { to { opacity: 1; } }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.5s; }
+    .delay-6 { animation-delay: 0.6s; }
+    input::placeholder, select { color: #525252; }
+    select option { background: #131316; color: #fafafa; }
+    .countdown-num { font-variant-numeric: tabular-nums; }
+    details summary { cursor: pointer; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] summary .chevron { transform: rotate(90deg); }
+    .chevron { transition: transform 0.2s ease; }
+  </style>
+</head>
+<body class="text-foreground font-sans antialiased min-h-screen">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 border-b border-border bg-bg/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-2 h-2 rounded-full bg-accent"></div>
+        <span class="font-mono text-sm font-medium tracking-tight">veri</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="#how" class="text-muted text-sm hover:text-foreground transition-colors hidden sm:block">How it works</a>
+        <a href="#faq" class="text-muted text-sm hover:text-foreground transition-colors hidden sm:block">FAQ</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="max-w-6xl mx-auto px-6 pt-28 pb-20">
+
+    <!-- Urgency Banner -->
+    <div class="fade-in delay-1 mb-8 text-center">
+      <div class="inline-flex items-center gap-3 px-4 py-2 rounded-lg border border-warn/20 bg-warn/5 glow-warn">
+        <span class="font-mono text-xs text-warn font-medium">EU AI ACT</span>
+        <span class="text-xs text-muted">Compliance deadline:</span>
+        <span class="font-mono text-xs text-warn font-medium countdown-num" id="countdown">176 days</span>
+      </div>
+    </div>
+
+    <!-- Hero: 2-column layout -->
+    <div class="fade-in delay-2 grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+
+      <!-- Left: Text + CTA -->
+      <div>
+        <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08]">
+          Your AI made a decision.<br>
+          <span class="text-muted">Can you prove it?</span>
+        </h1>
+        <p class="mt-3 font-mono text-sm text-accent/70 tracking-wide">SSL for AI output.</p>
+
+        <p class="mt-5 text-base text-muted leading-relaxed">
+          700+ court sanctions. Lexis+ AI: 17% error rate. Westlaw AI: 34%.
+          The output isn't the problem — the missing proof is.
+        </p>
+
+        <p class="mt-3 text-sm text-foreground/70 leading-relaxed">
+          <strong>VERI</strong> certifies AI output with a structured Trust Certificate. Third-party verification — not self-validation.
+        </p>
+
+        <!-- CTA -->
+        <div class="mt-8">
+          <form id="waitlist-form" class="flex flex-col sm:flex-row gap-3">
+            <input type="email" id="email-input" placeholder="you@company.com" required
+              class="flex-1 h-12 px-4 bg-surface border border-border rounded-lg text-sm text-foreground focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all">
+            <select id="role-input"
+              class="h-12 px-3 bg-surface border border-border rounded-lg text-sm text-muted focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all appearance-none">
+              <option value="" disabled selected>Your role</option>
+              <option value="legal">Legal / Compliance</option>
+              <option value="finance">Finance / Risk</option>
+              <option value="engineering">Engineering / CTO</option>
+              <option value="product">Product / PM</option>
+              <option value="other">Other</option>
+            </select>
+            <button type="submit"
+              class="h-12 px-6 bg-accent text-bg text-sm font-semibold rounded-lg hover:bg-accent/90 transition-colors whitespace-nowrap">
+              Get Early Access
+            </button>
+          </form>
+          <p id="success-msg" class="hidden mt-3 text-sm text-accent font-medium">You're on the list. Protocol spec coming soon.</p>
+          <p class="mt-3 text-xs text-muted">No spam. Early access + protocol spec when ready.</p>
+        </div>
+      </div>
+
+      <!-- Right: Trust Certificate Preview -->
+      <div class="fade-in delay-5 p-6 bg-surface border border-border rounded-xl glow">
+        <div class="flex items-center justify-between mb-4">
+          <span class="font-mono text-xs text-muted tracking-wider">VERI TRUST CERTIFICATE</span>
+          <span class="font-mono text-xs text-accent">● CERTIFIED</span>
+        </div>
+        <div class="space-y-3 font-mono text-sm">
+          <div class="flex justify-between">
+            <span class="text-muted">score</span>
+            <span class="text-foreground">94 / 100</span>
+          </div>
+          <div class="h-px bg-border"></div>
+          <div class="flex justify-between">
+            <span class="text-muted">grade</span>
+            <span class="text-accent font-medium">A</span>
+          </div>
+          <div class="h-px bg-border"></div>
+          <div class="flex justify-between items-start">
+            <span class="text-muted">checks</span>
+            <div class="text-right space-y-1">
+              <div class="cert-line"><span class="text-accent">✓</span> factual_accuracy</div>
+              <div class="cert-line" style="animation-delay: 0.5s"><span class="text-accent">✓</span> internal_consistency</div>
+              <div class="cert-line" style="animation-delay: 1s"><span class="text-accent">✓</span> completeness</div>
+              <div class="cert-line" style="animation-delay: 1.5s"><span class="text-accent">✓</span> source_attribution</div>
+            </div>
+          </div>
+          <div class="h-px bg-border"></div>
+          <div class="flex justify-between">
+            <span class="text-muted">issues</span>
+            <span class="text-foreground">0 critical · 1 minor</span>
+          </div>
+          <div class="h-px bg-border"></div>
+          <div class="flex justify-between">
+            <span class="text-muted">verified_by</span>
+            <span class="text-muted">veri-protocol/v0.1</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- How it works -->
+    <div id="how" class="mt-32 grid sm:grid-cols-3 gap-8 text-center">
+      <div>
+        <div class="font-mono text-xs text-accent mb-3">01</div>
+        <h3 class="text-base font-semibold mb-2">AI Generates</h3>
+        <p class="text-sm text-muted leading-relaxed">Any model, any provider. Model-agnostic via MCP.</p>
+      </div>
+      <div>
+        <div class="font-mono text-xs text-accent mb-3">02</div>
+        <h3 class="text-base font-semibold mb-2">VERI Verifies</h3>
+        <p class="text-sm text-muted leading-relaxed">Independent checks: hallucination, consistency, completeness, source attribution.</p>
+      </div>
+      <div>
+        <div class="font-mono text-xs text-accent mb-3">03</div>
+        <h3 class="text-base font-semibold mb-2">Certificate Issued</h3>
+        <p class="text-sm text-muted leading-relaxed">Structured Trust Certificate with score, audit trail, and exportable evidence.</p>
+      </div>
+    </div>
+
+    <!-- Code snippet — centered -->
+    <div class="mt-20 mx-auto max-w-lg p-6 bg-surface border border-border rounded-xl">
+      <div class="flex items-center gap-2 mb-4">
+        <div class="w-3 h-3 rounded-full bg-red-500/60"></div>
+        <div class="w-3 h-3 rounded-full bg-yellow-500/60"></div>
+        <div class="w-3 h-3 rounded-full bg-green-500/60"></div>
+        <span class="ml-2 font-mono text-xs text-muted">terminal</span>
+      </div>
+      <pre class="font-mono text-sm leading-relaxed"><span class="text-muted">$</span> <span class="text-foreground">mcp install veri-protocol</span>
+
+<span class="text-muted"># One line. Zero config. Audit-ready.</span></pre>
+    </div>
+
+    <!-- Why third-party — centered -->
+    <div class="mt-32 max-w-2xl mx-auto text-center">
+      <h2 class="text-2xl font-bold mb-6">Why third-party?</h2>
+      <p class="text-muted leading-relaxed">
+        Accounting firms don't audit themselves. Banks don't rate their own credit.
+        The same model that hallucinates can't detect its own hallucinations.
+        Independent verification isn't a feature — it's an architectural requirement.
+      </p>
+    </div>
+
+    <!-- Sectors — full width grid -->
+    <div class="mt-20 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="p-5 bg-surface border border-border rounded-lg">
+        <div class="font-mono text-xs text-accent mb-2">Legal</div>
+        <div class="text-sm text-foreground/80 mb-1">700+ court sanctions</div>
+        <div class="text-xs text-muted">Prove AI output is hallucination-free before it signs anything.</div>
+      </div>
+      <div class="p-5 bg-surface border border-border rounded-lg">
+        <div class="font-mono text-xs text-accent mb-2">Finance</div>
+        <div class="text-sm text-foreground/80 mb-1">229% compliance cost / R&D</div>
+        <div class="text-xs text-muted">Every AI decision logged, signed, and regulator-ready.</div>
+      </div>
+      <div class="p-5 bg-surface border border-border rounded-lg">
+        <div class="font-mono text-xs text-accent mb-2">Healthcare</div>
+        <div class="text-sm text-foreground/80 mb-1">FDA audit trail mandate</div>
+        <div class="text-xs text-muted">Immutable verification records for AI-assisted decisions.</div>
+      </div>
+      <div class="p-5 bg-surface border border-border rounded-lg">
+        <div class="font-mono text-xs text-accent mb-2">Enterprise</div>
+        <div class="text-sm text-foreground/80 mb-1">Up to 7% global revenue</div>
+        <div class="text-xs text-muted">Screenshots aren't evidence. Operational proof is.</div>
+      </div>
+    </div>
+
+    <!-- Tech specs — centered -->
+    <div class="mt-16 flex flex-wrap justify-center gap-3">
+      <div class="px-3 py-1.5 bg-surface border border-border rounded text-xs font-mono text-muted">Open Protocol</div>
+      <div class="px-3 py-1.5 bg-surface border border-border rounded text-xs font-mono text-muted">MCP Native</div>
+      <div class="px-3 py-1.5 bg-surface border border-border rounded text-xs font-mono text-muted">Model Agnostic</div>
+      <div class="px-3 py-1.5 bg-surface border border-border rounded text-xs font-mono text-muted">OTel Compatible</div>
+    </div>
+
+    <!-- FAQ — centered -->
+    <div id="faq" class="mt-32 max-w-2xl mx-auto">
+      <h2 class="text-2xl font-bold mb-8 text-center">Common questions</h2>
+
+      <div class="space-y-4">
+        <details class="group border border-border rounded-lg">
+          <summary class="flex items-center justify-between p-4 text-sm font-medium">
+            Can't the AI just verify its own output?
+            <span class="chevron text-muted text-xs">&#9654;</span>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-muted leading-relaxed">
+            Same patterns that generate hallucinations also generate confident explanations of why they're correct. Independent verification requires a structurally separate system.
+          </div>
+        </details>
+
+        <details class="group border border-border rounded-lg">
+          <summary class="flex items-center justify-between p-4 text-sm font-medium">
+            How is this different from Guardrails AI?
+            <span class="chevron text-muted text-xs">&#9654;</span>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-muted leading-relaxed">
+            Guardrails = firewall (blocks bad output). VERI = certification (issues auditable proof). Security guard vs. building inspector. Regulators want the certificate.
+          </div>
+        </details>
+
+        <details class="group border border-border rounded-lg">
+          <summary class="flex items-center justify-between p-4 text-sm font-medium">
+            Will auditors accept this?
+            <span class="chevron text-muted text-xs">&#9654;</span>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-muted leading-relaxed">
+            Trust Certificates export to JSON, PDF, Excel. Every certificate logs what was verified, which checks ran, what passed, what flagged, and when. Evidence, not decisions.
+          </div>
+        </details>
+
+        <details class="group border border-border rounded-lg">
+          <summary class="flex items-center justify-between p-4 text-sm font-medium">
+            Is this open source?
+            <span class="chevron text-muted text-xs">&#9654;</span>
+          </summary>
+          <div class="px-4 pb-4 text-sm text-muted leading-relaxed">
+            Protocol spec + core engine = open source. Enterprise features (compliance dashboards, audit management, SLA) = paid tier. Open core model.
+          </div>
+        </details>
+      </div>
+    </div>
+
+    <!-- Bottom CTA — centered -->
+    <div class="mt-32 border-t border-border pt-16 text-center">
+      <h2 class="text-2xl font-bold mb-2">August 2, 2026 is coming.</h2>
+      <p class="text-muted mb-8">Get ahead of the compliance deadline.</p>
+      <form id="waitlist-form-2" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+        <input type="email" id="email-input-2" placeholder="you@company.com" required
+          class="flex-1 h-12 px-4 bg-surface border border-border rounded-lg text-sm text-foreground focus:outline-none focus:border-accent/50 focus:ring-1 focus:ring-accent/20 transition-all">
+        <button type="submit"
+          class="h-12 px-6 bg-accent text-bg text-sm font-semibold rounded-lg hover:bg-accent/90 transition-colors whitespace-nowrap">
+          Get Early Access
+        </button>
+      </form>
+      <p id="success-msg-2" class="hidden mt-3 text-sm text-accent font-medium">You're on the list. Protocol spec coming soon.</p>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-border py-8">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-muted">
+      <span>&copy; 2026 VERI Protocol</span>
+      <div class="flex gap-4">
+        <a href="#" class="hover:text-foreground transition-colors">Protocol Spec</a>
+        <a href="#" class="hover:text-foreground transition-colors">X</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Countdown to EU AI Act deadline (August 2, 2026)
+    function updateCountdown() {
+      const deadline = new Date('2026-08-02T00:00:00Z');
+      const now = new Date();
+      const diff = deadline - now;
+      const days = Math.ceil(diff / (1000 * 60 * 60 * 24));
+      const el = document.getElementById('countdown');
+      if (el && days > 0) el.textContent = days + ' days';
+    }
+    updateCountdown();
+
+    // Web3Forms backend (250/month free)
+    const W3F_KEY = 'db6d2918-deab-4d37-bfe1-acfb200a76be';
+
+    function handleSubmit(formId, successId, inputId) {
+      document.getElementById(formId).addEventListener('submit', function(e) {
+        e.preventDefault();
+        const email = document.getElementById(inputId).value;
+        const role = document.getElementById('role-input') ? document.getElementById('role-input').value : '';
+        const btn = e.target.querySelector('button');
+
+        btn.textContent = 'Sending...';
+        btn.disabled = true;
+
+        fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            access_key: W3F_KEY,
+            email: email,
+            role: role,
+            subject: 'VERI Waitlist: ' + email + ' (' + role + ')'
+          })
+        })
+        .then(r => r.json())
+        .then(data => {
+          if (data.success) {
+            document.getElementById(successId).classList.remove('hidden');
+            document.getElementById(inputId).value = '';
+            document.getElementById(inputId).disabled = true;
+            btn.textContent = 'You\'re in';
+            btn.classList.add('opacity-50');
+          } else {
+            btn.textContent = 'Try again';
+            btn.disabled = false;
+          }
+        })
+        .catch(() => {
+          btn.textContent = 'Try again';
+          btn.disabled = false;
+        });
+      });
+    }
+
+    handleSubmit('waitlist-form', 'success-msg', 'email-input');
+    handleSubmit('waitlist-form-2', 'success-msg-2', 'email-input-2');
+  </script>
+</body>
+</html>

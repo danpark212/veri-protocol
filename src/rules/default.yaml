@@ -1,0 +1,28 @@
+version: "0.1.0"
+
+rules:
+  - id: completeness
+    name: Completeness Check
+    description: Ensures content has sufficient length, structure, and section headings.
+    check: completeness
+    severity: critical
+    enabled: true
+    config:
+      min_length: 50
+      min_lines: 3
+
+  - id: consistency
+    name: Internal Consistency
+    description: Detects contradictory numerical claims within the same document.
+    check: consistency
+    severity: critical
+    enabled: true
+    config:
+      max_topic_distance: 20
+
+  - id: source_attribution
+    name: Source Attribution
+    description: Checks whether factual claims are backed by cited sources.
+    check: source_attribution
+    severity: warning
+    enabled: true
